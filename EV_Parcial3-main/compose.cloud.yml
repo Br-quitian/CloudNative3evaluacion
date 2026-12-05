@@ -1,0 +1,7 @@
+# Usar junto con compose.yml, sin --profile local-db.
+services:
+  transaccion:
+    environment:
+      DB_URL: ${DB_URL:?Configura JDBC cloud con sslmode=verify-full y sslrootcert=/app/certs/db-ca.pem}
+    volumes:
+      - ./secrets/db-ca.pem:/app/certs/db-ca.pem:ro
